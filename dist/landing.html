@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tbi Clientes CRM — Controle seus clientes de IPTV com facilidade</title>
+    <meta name="description"
+        content="Sistema de gestão completo para revendedores de IPTV. Controle clientes, envie cobranças, receba via PIX e nunca mais perca um cliente." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --brand: #0ea5e9;
+            --brand-dark: #0284c7;
+            --indigo: #6366f1;
+            --bg: #020617;
+            --bg2: #0f172a;
+            --bg3: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #1e293b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--brand), var(--indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            color: var(--brand);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            padding: 6px 14px;
+            border-radius: 100px;
+        }
+
+        /* --- NAV --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(2, 6, 23, .85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--brand), var(--indigo));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            color: white;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        .logo-text span {
+            color: var(--brand);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--brand), var(--indigo));
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: 10px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: opacity .2s;
+            display: inline-block;
+        }
+
+        .nav-cta:hover {
+            opacity: .85;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(14, 165, 233, .18) 0%, transparent 70%);
+            top: -100px;
+            left: -150px;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, .12) 0%, transparent 70%);
+            bottom: 0;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 72px);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin: 20px 0 24px;
+        }
+
+        .hero p {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand), var(--indigo));
+            color: white;
+            font-weight: 800;
+            font-size: 15px;
+            padding: 16px 36px;
+            border-radius: 14px;
+            text-decoration: none;
+            box-shadow: 0 20px 40px rgba(14, 165, 233, .25);
+            transition: transform .2s, box-shadow .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 28px 50px rgba(14, 165, 233, .35);
+        }
+
+        .btn-sec {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .12);
+            color: var(--text);
+            font-weight: 700;
+            font-size: 15px;
+            padding: 16px 36px;
+            border-radius: 14px;
+            text-decoration: none;
+            transition: background .2s;
+        }
+
+        .btn-sec:hover {
+            background: rgba(255, 255, 255, .1);
+        }
+
+        .hero-mockup {
+            margin-top: 72px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, .6), 0 0 0 1px rgba(14, 165, 233, .15);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-mockup img {
+            width: 100%;
+            display: block;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-16px);
+            }
+        }
+
+        /* --- STATS --- */
+        .stats {
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* --- FEATURES --- */
+        .features {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin: 12px 0 16px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            transition: border-color .3s, transform .3s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(14, 165, 233, .4);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* --- PRICING --- */
+        .pricing {
+            padding: 100px 0;
+            background: var(--bg2);
+        }
+
+        .pricing-card {
+            background: var(--bg);
+            border: 2px solid var(--brand);
+            border-radius: 28px;
+            padding: 48px;
+            max-width: 480px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(14, 165, 233, .15);
+        }
+
+        .price {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .price sup {
+            font-size: 28px;
+            vertical-align: top;
+            margin-top: 16px;
+            display: inline-block;
+        }
+
+        .price sub {
+            font-size: 18px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin: 36px 0;
+            space-y: 12px;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+            color: var(--muted);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li span.check {
+            color: #22c55e;
+            font-size: 18px;
+        }
+
+        .pricing-features li strong {
+            color: var(--text);
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials {
+            padding: 100px 0;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .test-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        .test-stars {
+            color: #fbbf24;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .test-text {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .test-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .test-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand), var(--indigo));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        .test-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .test-role {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* --- CTA --- */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg) 0%, #030d1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(14, 165, 233, .12) 0%, transparent 65%);
+        }
+
+        .cta-section h2 {
+            font-size: clamp(28px, 4vw, 52px);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cta-section p {
+            color: var(--muted);
+            font-size: 18px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fade-up {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fade-up .7s ease forwards;
+        }
+
+        .delay-1 {
+            animation-delay: .1s;
+            opacity: 0;
+        }
+
+        .delay-2 {
+            animation-delay: .2s;
+            opacity: 0;
+        }
+
+        .delay-3 {
+            animation-delay: .35s;
+            opacity: 0;
+        }
+
+        @media(max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .logo-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">T</div>
+                <span class="logo-text">Tbi <span>Clientes</span></span>
+            </a>
+            <a href="https://tbliclientesltda.netlify.app" class="nav-cta" target="_blank">Começar Grátis →</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-inner">
+            <div class="badge fade-up">🚀 Sistema completo para revendedores de IPTV</div>
+
+            <h1 class="fade-up delay-1">
+                Chega de perder<br />
+                <span class="gradient-text">cliente por descuido.</span>
+            </h1>
+
+            <p class="fade-up delay-2">
+                O <strong>Tbi Clientes</strong> é o sistema que organiza toda a sua base de clientes, envia cobranças
+                automáticas e recebe pagamentos via PIX — tudo em um só lugar.
+            </p>
+
+            <div class="hero-btns fade-up delay-3">
+                <a href="https://tbliclientesltda.netlify.app" class="btn-primary" target="_blank">
+                    ✅ Experimentar Grátis
+                </a>
+                <a href="#features" class="btn-sec">Ver funcionalidades</a>
+            </div>
+
+            <div class="hero-mockup fade-up delay-3">
+                <div
+                    style="background: #0f172a; padding: 40px; text-align: center; font-size: 14px; color: #64748b; border-radius: 20px;">
+                    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:24px;">
+                        <div
+                            style="background:#1e293b; border-radius:16px; padding:20px 32px; flex:1; min-width:150px; max-width:200px;">
+                            <div style="font-size:32px; font-weight:900; color:#0ea5e9;">142</div>
+                            <div style="color:#64748b; font-size:12px; margin-top:4px;">Clientes Ativos</div>
+                        </div>
+                        <div
+                            style="background:#1e293b; border-radius:16px; padding:20px 32px; flex:1; min-width:150px; max-width:200px;">
+                            <div style="font-size:32px; font-weight:900; color:#22c55e;">R$3.821</div>
+                            <div style="color:#64748b; font-size:12px; margin-top:4px;">Faturamento</div>
+                        </div>
+                        <div
+                            style="background:#1e293b; border-radius:16px; padding:20px 32px; flex:1; min-width:150px; max-width:200px;">
+                            <div style="font-size:32px; font-weight:900; color:#f59e0b;">8</div>
+                            <div style="color:#64748b; font-size:12px; margin-top:4px;">Vencendo Hoje</div>
+                        </div>
+                    </div>
+                    <div
+                        style="background:#1e293b; border-radius:12px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <span style="color:#f8fafc; font-weight:600;">João Silva</span>
+                        <span
+                            style="background:#22c55e20; color:#22c55e; font-size:11px; font-weight:700; padding:4px 12px; border-radius:100px;">ATIVO</span>
+                    </div>
+                    <div
+                        style="background:#1e293b; border-radius:12px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <span style="color:#f8fafc; font-weight:600;">Maria Santos</span>
+                        <span
+                            style="background:#ef444420; color:#ef4444; font-size:11px; font-weight:700; padding:4px 12px; border-radius:100px;">VENCIDO</span>
+                    </div>
+                    <div
+                        style="background:#1e293b; border-radius:12px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center;">
+                        <span style="color:#f8fafc; font-weight:600;">Carlos Nunes</span>
+                        <span
+                            style="background:#0ea5e920; color:#0ea5e9; font-size:11px; font-weight:700; padding:4px 12px; border-radius:100px;">TRIAL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div>
+                    <div class="stat-num gradient-text">100%</div>
+                    <div class="stat-label">Online — acesse de qualquer lugar</div>
+                </div>
+                <div>
+                    <div class="stat-num gradient-text">PIX</div>
+                    <div class="stat-label">Pagamento integrado — receba na hora</div>
+                </div>
+                <div>
+                    <div class="stat-num gradient-text">0h</div>
+                    <div class="stat-label">Cobranças manuais — tudo automático</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">✨ Funcionalidades</div>
+                <h2>Tudo que você precisa<br /><span class="gradient-text">em um só sistema</span></h2>
+                <p>Desenvolvido especialmente para revendedores de IPTV que querem crescer com organização.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(14,165,233,.1);">👥</div>
+                    <h3>Gestão de Clientes</h3>
+                    <p>Cadastre, edite e acompanhe todos os seus clientes em um painel visual e organizado com status em
+                        tempo real.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(34,197,94,.1);">💳</div>
+                    <h3>Pagamento via PIX</h3>
+                    <p>Seus clientes pagam com PIX diretamente pelo sistema, sem precisar te chamar no WhatsApp. Tudo
+                        automático.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(99,102,241,.1);">📲</div>
+                    <h3>WhatsApp com IA</h3>
+                    <p>Gere mensagens de cobrança e renovação personalizadas com Inteligência Artificial e envie
+                        diretamente ao cliente.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(251,191,36,.1);">⏰</div>
+                    <h3>Alertas Automáticos</h3>
+                    <p>O sistema avisa automaticamente quando um cliente está perto de vencer — sem você precisar
+                        verificar nada.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(239,68,68,.1);">📧</div>
+                    <h3>E-mail Automático</h3>
+                    <p>E-mails de aviso de vencimento enviados automaticamente para seus clientes com visual
+                        profissional.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background:rgba(168,85,247,.1);">📱</div>
+                    <h3>Funciona como Aplicativo</h3>
+                    <p>Instale o Tbi Clientes no seu celular como um aplicativo real, sem precisar de loja nem APK.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="planos">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">💎 Plano</div>
+                <h2>Simples e <span class="gradient-text">sem surpresas</span></h2>
+                <p>Um plano completo com tudo que você precisa para gerenciar seus clientes profissionalmente.</p>
+            </div>
+            <div class="pricing-card">
+                <p
+                    style="color:var(--muted); font-size:14px; text-transform:uppercase; letter-spacing:.1em; font-weight:700; margin-bottom:12px;">
+                    Plano Pro Revenda</p>
+                <div class="price">
+                    <sup>R$</sup>26<sub>,90/mês</sub>
+                </div>
+                <ul class="pricing-features">
+                    <li><span class="check">✅</span> <strong>Clientes ilimitados</strong></li>
+                    <li><span class="check">✅</span> <strong>PIX + Checkout integrado</strong></li>
+                    <li><span class="check">✅</span> <strong>Mensagens WhatsApp com IA</strong></li>
+                    <li><span class="check">✅</span> <strong>E-mails automáticos de vencimento</strong></li>
+                    <li><span class="check">✅</span> <strong>Alertas e relatórios</strong></li>
+                    <li><span class="check">✅</span> <strong>Acesso via celular (aplicativo)</strong></li>
+                    <li><span class="check">✅</span> <strong>Suporte dedicado</strong></li>
+                </ul>
+                <a href="https://tbliclientesltda.netlify.app" class="btn-primary" target="_blank"
+                    style="width:100%; justify-content:center; font-size:16px; padding: 18px;">
+                    🚀 Começar Agora
+                </a>
+                <p style="color:var(--muted); font-size:12px; margin-top:16px;">Sem taxa de adesão • Cancele quando
+                    quiser</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="badge">⭐ Depoimentos</div>
+                <h2>O que dizem os <span class="gradient-text">revendedores</span></h2>
+            </div>
+            <div class="test-grid">
+                <div class="test-card">
+                    <div class="test-stars">★★★★★</div>
+                    <p class="test-text">"Antes eu perdia cliente toda semana porque esquecia de lembrar do vencimento.
+                        Agora o sistema faz tudo sozinho. Vale cada centavo!"</p>
+                    <div class="test-author">
+                        <div class="test-avatar">R</div>
+                        <div>
+                            <div class="test-name">Ricardo M.</div>
+                            <div class="test-role">Revendedor de IPTV — São Paulo</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <div class="test-stars">★★★★★</div>
+                    <p class="test-text">"O PIX integrado mudou tudo! Meu cliente renova sozinho sem nem me chamar. O
+                        dinheiro cai na conta e eu recebo o aviso."</p>
+                    <div class="test-author">
+                        <div class="test-avatar">A</div>
+                        <div>
+                            <div class="test-name">Amanda F.</div>
+                            <div class="test-role">Revendedora — Rio de Janeiro</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="test-card">
+                    <div class="test-stars">★★★★★</div>
+                    <p class="test-text">"Profissionalismo total! Meus clientes recebem e-mail automático e mensagem de
+                        cobrança. Parece que tenho uma equipe trabalhando para mim."</p>
+                    <div class="test-author">
+                        <div class="test-avatar">F</div>
+                        <div>
+                            <div class="test-name">Felipe S.</div>
+                            <div class="test-role">Revendedor — Belo Horizonte</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container" style="position:relative;">
+            <h2>Pronto para organizar<br /><span class="gradient-text">seu negócio?</span></h2>
+            <p>Comece hoje mesmo. É rápido, simples e profissional.</p>
+            <a href="https://tbliclientesltda.netlify.app" class="btn-primary" target="_blank"
+                style="font-size:17px; padding:20px 44px;">
+                🚀 Acessar o Tbi Clientes Agora
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Tbi Clientes Ecosystem — Todos os direitos reservados.</p>
+            <p style="margin-top:8px;"><a href="https://tbliclientesltda.netlify.app"
+                    style="color:var(--brand); text-decoration:none;">tbliclientesltda.netlify.app</a></p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

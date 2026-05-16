@@ -1,0 +1,21 @@
+{
+    "name": "Tbi Clientes CRM",
+    "short_name": "Tbi Clientes",
+    "description": "Sistema de Gestão e CRM Tbi Clientes",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#020617",
+    "theme_color": "#0ea5e9",
+    "icons": [
+        {
+            "src": "/tbi_app_icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/tbi_app_icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

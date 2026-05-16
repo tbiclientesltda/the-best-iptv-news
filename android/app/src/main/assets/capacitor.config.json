@@ -1,0 +1,6 @@
+{
+	"appId": "com.tbiclientes.crm",
+	"appName": "Tbi Clientes",
+	"webDir": "dist",
+	"bundledWebRuntime": false
+}
